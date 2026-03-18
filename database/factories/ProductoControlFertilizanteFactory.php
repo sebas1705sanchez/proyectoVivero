@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\ProductoControlFertilizante;
+use App\Models\ProductoControl;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -10,15 +11,13 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class ProductoControlFertilizanteFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
+    protected $model = ProductoControlFertilizante::class;
+
     public function definition(): array
     {
         return [
-            //
+            'producto_control_id' => ProductoControl::factory()->fertilizante(),
+            'fecha_ultima_aplicacion' => fake()->date(),
         ];
     }
 }

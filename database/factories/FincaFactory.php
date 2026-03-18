@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Finca;
+use App\Models\Productor;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -10,15 +11,14 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class FincaFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
+    protected $model = Finca::class;
+
     public function definition(): array
     {
         return [
-            //
+            'productor_id' => Productor::factory(),
+            'numero_catastro' => 'CAT-' . fake()->unique()->numerify('######'),
+            'municipio' => fake()->city(),
         ];
     }
 }

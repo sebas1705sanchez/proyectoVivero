@@ -12,6 +12,8 @@ class Labor extends Model
     /** @use HasFactory<\Database\Factories\LaborFactory> */
     use HasFactory;
 
+    protected $table = 'labores';
+
     protected $fillable = [
         'vivero_id',
         'producto_control_id',

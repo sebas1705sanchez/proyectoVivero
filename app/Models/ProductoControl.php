@@ -14,6 +14,8 @@ class ProductoControl extends Model
     /** @use HasFactory<\Database\Factories\ProductoControlFactory> */
     use HasFactory;
 
+    protected $table = 'productos_control';
+
     protected $fillable = [
         'registro_ica',
         'nombre_producto',

@@ -11,6 +11,8 @@ class Productor extends Model
     /** @use HasFactory<\Database\Factories\ProductorFactory> */
     use HasFactory;
 
+    protected $table = 'productores';
+
     protected $fillable = [
         'documento_identidad',
         'nombre',

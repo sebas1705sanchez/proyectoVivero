@@ -3,6 +3,8 @@
 namespace Database\Factories;
 
 use App\Models\Labor;
+use App\Models\Vivero;
+use App\Models\ProductoControl;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -10,15 +12,15 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class LaborFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
+    protected $model = Labor::class;
+
     public function definition(): array
     {
         return [
-            //
+            'vivero_id' => Vivero::factory(),
+            'producto_control_id' => ProductoControl::factory(),
+            'fecha_realizacion' => fake()->date(),
+            'descripcion' => fake()->sentence(),
         ];
     }
 }

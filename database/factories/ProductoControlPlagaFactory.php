@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\ProductoControlPlaga;
+use App\Models\ProductoControl;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -10,15 +11,13 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class ProductoControlPlagaFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
+    protected $model = ProductoControlPlaga::class;
+
     public function definition(): array
     {
         return [
-            //
+            'producto_control_id' => ProductoControl::factory()->plaga(),
+            'periodo_carencia' => fake()->numberBetween(1, 60),
         ];
     }
 }

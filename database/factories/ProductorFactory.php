@@ -10,15 +10,16 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class ProductorFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
+    protected $model = Productor::class;
+
     public function definition(): array
     {
         return [
-            //
+            'documento_identidad' => fake()->unique()->numerify('##########'),
+            'nombre' => fake()->firstName(),
+            'apellido' => fake()->lastName(),
+            'telefono' => fake()->numerify('3#########'),
+            'correo' => fake()->unique()->safeEmail(),
         ];
     }
 }
