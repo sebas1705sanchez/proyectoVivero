@@ -8,6 +8,8 @@ use App\models\Labor;
 use App\models\ProductoControlFertilizante;
 use App\models\ProductoControlHongo;
 use App\models\ProductoControlPlaga;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class ProductoControl extends Model
 {

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Vivero;
 use App\Models\ProductoControl;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Labor extends Model
 {
