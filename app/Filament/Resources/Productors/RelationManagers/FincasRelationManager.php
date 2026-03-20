@@ -27,6 +27,9 @@ class FincasRelationManager extends RelationManager
                 TextInput::make('numero_catastro')
                     ->required()
                     ->maxLength(255),
+                TextInput::make('municipio')
+                    ->required()
+                    ->maxLength(255),
             ]);
     }
 
@@ -35,7 +38,10 @@ class FincasRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('numero_catastro')
             ->columns([
+                TextColumn::make('productor.nombre')->label('Productor')->searchable(),
                 TextColumn::make('numero_catastro')
+                    ->searchable(),
+                TextColumn::make('municipio')
                     ->searchable(),
             ])
             ->filters([

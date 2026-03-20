@@ -27,6 +27,9 @@ class LaboresRelationManager extends RelationManager
                 TextInput::make('descripcion')
                     ->required()
                     ->maxLength(255),
+                TextInput::make('fecha_realizacion')
+                    ->required()
+                    ->date(),
             ]);
     }
 
@@ -35,6 +38,15 @@ class LaboresRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('descripcion')
             ->columns([
+                TextColumn::make('vivero.codigo')
+                    ->label('Vivero')
+                    ->searchable(),
+                TextColumn::make('productoControl.nombre_producto')
+                    ->label('Producto de Control')
+                    ->searchable(),
+                TextColumn::make('fecha_realizacion')
+                    ->date()
+                    ->sortable(),
                 TextColumn::make('descripcion')
                     ->searchable(),
             ])

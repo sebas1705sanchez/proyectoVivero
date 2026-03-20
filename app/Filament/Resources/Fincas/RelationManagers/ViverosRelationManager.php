@@ -38,6 +38,7 @@ class ViverosRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('codigo')
             ->columns([
+                TextColumn::make('finca.numero_catastro')->label('Finca')->sortable(),
                 TextColumn::make('codigo')
                     ->searchable(),
                 TextColumn::make('tipo_cultivo')
