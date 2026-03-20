@@ -6,6 +6,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Table;
+use Filament\Tables\Columns\TextColumn;
 
 class FincasTable
 {
@@ -13,7 +14,10 @@ class FincasTable
     {
         return $table
             ->columns([
-                //
+                TextColumn::make('id')->label('ID')->sortable(),
+                TextColumn::make('productor.nombre')->label('Productor')->sortable()->searchable(),
+                TextColumn::make('numero_catastro')->label('Número de Catastro')->sortable()->searchable(),
+                TextColumn::make('municipio')->label('Municipio')->sortable()->searchable(),
             ])
             ->filters([
                 //

@@ -27,6 +27,9 @@ class ViverosRelationManager extends RelationManager
                 TextInput::make('codigo')
                     ->required()
                     ->maxLength(255),
+                TextInput::make('tipo_cultivo')
+                    ->required()
+                    ->maxLength(255),
             ]);
     }
 
@@ -36,6 +39,8 @@ class ViverosRelationManager extends RelationManager
             ->recordTitleAttribute('codigo')
             ->columns([
                 TextColumn::make('codigo')
+                    ->searchable(),
+                TextColumn::make('tipo_cultivo')
                     ->searchable(),
             ])
             ->filters([
